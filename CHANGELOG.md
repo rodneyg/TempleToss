@@ -1,8 +1,13 @@
 # Changelog
 
+## 2026-11-28
+
+- Preserve the highest saved score when tabs or older saves have different results. Merge saved leaderboard entries without adding exact duplicates. [PR #50](https://github.com/rodneyg/TempleToss/pull/50)
+
 ## 2026-11-27
 
-- Keep targets above the standing runner on short phone screens, so you no longer score without playing. Rotating your phone during a run now keeps the runner in the middle and keeps the same gap to the next obstacle.
+- Keep targets above the standing runner on short phone screens, so you no longer score without playing. Rotating your phone during a run now keeps the runner in the middle and keeps the same gap to the next obstacle. [PR #48](https://github.com/rodneyg/TempleToss/pull/48)
+- Stop scoring as soon as an obstacle ends the run, so the score stays the same on the HUD and results screen. [PR #49](https://github.com/rodneyg/TempleToss/pull/49)
 - Avoid false game-over collisions when you visibly clear an obstacle. [PR #45](https://github.com/rodneyg/TempleToss/pull/45)
 
 ## 2026-11-26
