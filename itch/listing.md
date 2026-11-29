@@ -12,7 +12,7 @@ Jump over obstacles, collect power-ups, and toss at bullseyes in this free brows
 Arcade, Casual, 2D, Endless Runner
 
 **Tested platforms**
-Desktop Chromium browser on macOS; mobile Chromium browser emulating Pixel 7 viewport. This is an HTML5 browser game; no native Windows, macOS, or Linux executable is included.
+Desktop Chromium browser on macOS; mobile Chromium at an emulated 393 x 852 phone viewport. This is an HTML5 browser game; no native Windows, macOS, or Linux executable is included.
 
 **Generative AI disclosure**
 Unknown. The available repository history and project documentation do not identify whether the visual artwork was made with generative AI. The music and sound effects are synthesized in-browser with Web Audio, as stated in the README. No external audio files are included.
