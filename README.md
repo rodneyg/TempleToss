@@ -150,3 +150,8 @@ If you encounter any **bugs** or have **suggestions for improvements**, I’d lo
 
 - [Open an issue on GitHub](https://github.com/rodneyg/TempleToss/issues).
 - Contact me directly at **[rodney.gainous@gmail.com](mailto:rodney.gainous@gmail.com)**.
+
+### itch.io HTML5 package
+
+Run `python3 scripts/package-itch.py [output.zip]` to create a minimal HTML5 upload ZIP. The ZIP includes the entry page and its local icons, keeps `index.html` at the root, and omits the commented Vercel analytics script.
+See `itch/listing.md` for a draft listing.
