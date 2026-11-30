@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29
+
+- Request only the Poppins font weights used by the game, avoiding an unused font download. [PR #54](https://github.com/rodneyg/TempleToss/pull/54)
+
 ## 2026-11-28
 
 - Preserve the highest saved score when tabs or older saves have different results. Merge saved leaderboard entries without adding exact duplicates. [PR #50](https://github.com/rodneyg/TempleToss/pull/50)
