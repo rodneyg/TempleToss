@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-02
+
+- Keep playing when Web Audio setup fails or external asset requests are blocked. [PR #56](https://github.com/rodneyg/TempleToss/pull/56)
+
 ## 2026-11-29
 
 - Prepare an itch.io HTML5 upload package and draft listing for game distribution. [PR #53](https://github.com/rodneyg/TempleToss/pull/53)
