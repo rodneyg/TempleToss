@@ -153,5 +153,5 @@ If you encounter any **bugs** or have **suggestions for improvements**, I’d lo
 
 ### itch.io HTML5 package
 
-Run `python3 scripts/package-itch.py [output.zip]` to create a minimal HTML5 upload ZIP. The ZIP includes the entry page and its local icons, keeps `index.html` at the root, and keeps the commented Vercel analytics script inactive.
+Run `python3 scripts/package-itch.py [output.zip]` to create a minimal HTML5 upload ZIP. The ZIP includes the entry page and its local icons, keeps `index.html` at the root, and omits the commented Vercel analytics script.
 See `itch/listing.md` for a draft listing.
