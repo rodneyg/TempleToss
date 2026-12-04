@@ -2,6 +2,7 @@
 
 ## 2026-11-29
 
+- Prepare an itch.io HTML5 upload package and draft listing for game distribution. [PR #53](https://github.com/rodneyg/TempleToss/pull/53)
 - Request only the Poppins font weights used by the game, avoiding an unused font download. [PR #54](https://github.com/rodneyg/TempleToss/pull/54)
 
 ## 2026-11-28
