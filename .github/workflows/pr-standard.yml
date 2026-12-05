@@ -20,8 +20,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/scripts
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: |
+            .github/scripts
+            tests/pr_standard_test.py
+          sparse-checkout-cone-mode: false
           persist-credentials: false
+      - name: Run checker unit tests
+        run: python3 -m unittest discover -s tests -p 'pr_standard_test.py' -v
       - name: Check title, body and README entry
         env:
           GITHUB_TOKEN: ${{ github.token }}

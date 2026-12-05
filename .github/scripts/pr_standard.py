@@ -137,6 +137,9 @@ def check_body(body: str, files: list[str] | None = None) -> list[str]:
             errs.append("Section `%s` is empty or a placeholder." % need)
             continue
         n = count_sentences(c)
+        if n == 0:
+            errs.append("Section `%s` is empty." % need)
+            continue
         if n > MAX_SENTENCES:
             errs.append("Section `%s` has %d sentences, max %d." % (need, n, MAX_SENTENCES))
     r = content.get("reasoning")
@@ -153,11 +156,14 @@ def check_body(body: str, files: list[str] | None = None) -> list[str]:
         errs.append("Missing `README:` line (`README: updated` or `README: not needed, <reason>`).")
     else:
         v = rm.group(1).strip()
-        if not (v.lower().startswith("updated") or re.match(r"(?i)not needed,\s*\S.{6,}", v)):
+        reason = re.match(r"(?i)not needed,\s*(.*)", v)
+        if not (v.lower().startswith("updated") or (reason and len(reason.group(1).strip()) >= 8)):
             errs.append("`README:` must be `updated` or `not needed, <reason of 8+ characters>`.")
     if any(UI_RE.search(f) for f in files):
         for key in ("Screenshots", "Recordings"):
-            if not re.search(r"(?mi)^(##[ \t]*)?%s:?" % key, clean):
+            field = re.search(r"(?mi)^(?:##[ \t]+%s[ \t]*|%s:[ \t]*)(.*)$" % (key, key), clean)
+            value = field.group(1).strip() if field else ""
+            if not field or len(value) < 10 or value.lower().strip(" .") in PLACEHOLDERS or value.lower().startswith(("todo", "tbd", "placeholder")):
                 errs.append("UI files changed: add a `%s` line or section (`Not applicable: <reason>` is fine)." % key)
     return errs
 
@@ -179,7 +185,15 @@ def check_readme(base_text: str, head_text: str, files: list[str], body: str, la
         return []
     head_block = block(head_text or "", WN_START, WN_END)
     base_block = block(base_text or "", WN_START, WN_END)
-    changed = head_block is not None and head_block != base_block and re.search(r"(?m)^- \d{4}-\d{2}-\d{2}", head_block or "")
+    readme_changed = any(f.lower() == "readme.md" for f in files)
+    head_entries = set(re.findall(r"(?m)^- \d{4}-\d{2}-\d{2} .+$", head_block or ""))
+    base_entries = set(re.findall(r"(?m)^- \d{4}-\d{2}-\d{2} .+$", base_block or ""))
+    head_first = re.search(r"(?m)^- \d{4}-\d{2}-\d{2} .+$", head_block or "")
+    base_first = re.search(r"(?m)^- \d{4}-\d{2}-\d{2} .+$", base_block or "")
+    added_at_top = bool(head_first and head_first.group(0) not in base_entries
+                        and (not base_first or head_first.group(0) != base_first.group(0)))
+    changed = (readme_changed and head_block is not None and base_block is not None
+               and head_block != base_block and added_at_top)
     if changed:
         return []
     rm = re.search(r"(?mi)^README:[ \t]*not needed,[ \t]*(\S.{6,})$", strip_comments(body))
@@ -341,6 +355,9 @@ def main(argv=None) -> int:
             ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
             repo = ev["repository"]["full_name"]
             number = ev["pull_request"]["number"]
+        elif number is None:
+            print("--pr is required when --repo is supplied.", file=sys.stderr)
+            return 2
         return check_pr(repo, number)
     if a.cmd == "lint":
         body = open(a.body_file).read()
