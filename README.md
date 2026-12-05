@@ -55,6 +55,7 @@ The game features a **beautiful temple-themed background**, complete with stars,
 - Vercel Web Analytics is off by default. The game skips the script request and event queue.
 - After Web Analytics is enabled for the Vercel project and the script endpoint is available, uncomment the single script tag with `id="vercel-analytics"` in `index.html`.
 - When enabled, the game counts anonymous run starts (`game_start`) and finishes (`game_over`). The only event property is the input mode, `touch` or `keyboard`. Mouse starts count as `keyboard`. The game still plays if the analytics script is blocked.
+- Home screen installs are counted as `app_installed`. See [docs/USAGE.md](docs/USAGE.md) for how to enable it and read weekly actives, runs and installs.
 
 ### Mobile Compatibility:
 - During a run, phones show Jump, Toss, and left and right arrow buttons in portrait and landscape. The game keeps the score and controls clear of screen cutouts. On compact touch screens, the leaderboard appears in the menu and on the results screen when scores have been saved. During a run, the score stays visible and the leaderboard is hidden.
@@ -165,6 +166,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-05 feat(analytics): count home screen installs and document how to read usage
 - 2026-12-04 fix(pr-standard): close checker bypasses and add regression tests
 - 2026-12-04 ci(pr-standard): adopt the shared PR standard and README blocks
 <!-- WHATS-NEW:END -->

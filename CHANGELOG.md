@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-05
+
+- Count home screen installs when analytics is on, and document how to read weekly actives, runs and installs in docs/USAGE.md.
+
 ## 2026-12-02
 
 - Keep playing when Web Audio setup fails or external asset requests are blocked. [PR #56](https://github.com/rodneyg/TempleToss/pull/56)
