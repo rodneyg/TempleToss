@@ -1,11 +1,12 @@
 import importlib.util
 import pathlib
+import os
 import subprocess
 import tempfile
 import unittest
 
 
-SCRIPT = pathlib.Path(__file__).parents[1] / ".github/scripts/pr_standard.py"
+SCRIPT = pathlib.Path(os.environ.get("PR_STANDARD_SCRIPT", pathlib.Path(__file__).parents[1] / ".github/scripts/pr_standard.py"))
 SPEC = importlib.util.spec_from_file_location("pr_standard", SCRIPT)
 pr = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(pr)
