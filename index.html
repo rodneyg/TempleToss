@@ -1372,6 +1372,15 @@
             }
         }
 
+        // Counts home screen installs. Carries no data and never touches gameplay.
+        window.addEventListener('appinstalled', () => {
+            try {
+                window.va?.('event', { name: 'app_installed' });
+            } catch {
+                // Analytics is optional.
+            }
+        });
+
         function endGame() {
             if (gameOver) return;
             gameOver = true;

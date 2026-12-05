@@ -118,6 +118,8 @@ test('Opted-in analytics queues only anonymous run events when the script is blo
         ['event', { name: 'game_start', data: { input_mode: 'keyboard' } }],
         ['event', { name: 'game_over', data: { input_mode: 'keyboard' } }],
     ]);
+    await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
+    assert.deepEqual((await page.evaluate(() => window.vaq)).at(-1), ['event', { name: 'app_installed' }]);
     assert.deepEqual(errors, []);
 });
 
