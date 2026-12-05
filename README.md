@@ -155,3 +155,15 @@ If you encounter any **bugs** or have **suggestions for improvements**, I’d lo
 
 Run `python3 scripts/package-itch.py [output.zip]` to create a minimal HTML5 upload ZIP. The ZIP includes the entry page and its local icons, keeps `index.html` at the root, and omits the commented Vercel analytics script.
 See `itch/listing.md` for a draft listing.
+
+## Status
+
+<!-- STATUS:START -->
+Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
+<!-- STATUS:END -->
+
+## What's new
+
+<!-- WHATS-NEW:START -->
+- 2026-12-04 ci(pr-standard): adopt the shared PR standard and README blocks
+<!-- WHATS-NEW:END -->
