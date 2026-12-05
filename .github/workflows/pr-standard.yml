@@ -20,7 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github/scripts
+          sparse-checkout: |
+            .github
+            tests
           persist-credentials: false
       - name: Check title, body and README entry
         env:
