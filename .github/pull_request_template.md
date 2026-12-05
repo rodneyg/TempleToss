@@ -27,6 +27,9 @@
 <!-- Why this approach beats the alternatives, as of the latest change. Rewrite on every update. -->
 Reasoning as of YYYY-MM-DD HH:MM ET.
 
+Screenshots: Not applicable: this change has no visual interface.
+Recordings: Not applicable: this change has no interaction flow.
+
 Proof: <!-- how you verified it: tests run, URL checked, output seen -->
 README: updated
 <!-- README line: `README: updated` or `README: not needed, <reason>` (the second also needs the `no-readme` label). -->
@@ -34,3 +37,6 @@ README: updated
 ## Testing
 
 <!-- How you verified the change. -->
+
+Proof: <!-- how you verified it: tests run, URL checked, output seen -->
+README: updated

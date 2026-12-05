@@ -20,10 +20,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            .github
-            tests
+          ref: ${{ github.event.pull_request.base.sha }}
+          sparse-checkout: .github/scripts
           persist-credentials: false
+      - name: Load PR regression tests
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$PR_HEAD_SHA"
+          mkdir -p tests
+          git show FETCH_HEAD:tests/pr_standard_test.py > tests/pr_standard_test.py
+          git show FETCH_HEAD:.github/scripts/pr_standard.py > /tmp/pr_standard.py
+      - name: Run checker unit tests
+        env:
+          PR_STANDARD_SCRIPT: /tmp/pr_standard.py
+        run: python3 -m unittest discover -s tests -p 'pr_standard_test.py' -v
       - name: Check title, body and README entry
         env:
           GITHUB_TOKEN: ${{ github.token }}
