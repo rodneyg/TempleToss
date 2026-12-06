@@ -1473,6 +1473,34 @@ test('Keyboard and pointer input are ignored while the page is hidden', async ()
     }, { hasTouch: true });
 });
 
+test('Controls held when a run ends are cleared and do not carry into the next run', async () => {
+    await withControlPage(async page => {
+        const start = await centerOf(page, '#startButton');
+        await page.mouse.click(start.x, start.y);
+        await page.keyboard.down('ArrowRight');
+        await page.keyboard.down('Space');
+        const right = await centerOf(page, '#rightButton');
+        await page.mouse.move(right.x, right.y);
+        await page.mouse.down();
+        assert.equal((await heldControls(page)).right.length, 2);
+
+        // End the run through the game's own path while every control is still down.
+        await page.evaluate(() => endGame());
+        await page.locator('#gameOver').waitFor();
+        assert.deepEqual(await heldControls(page), noControlsHeld);
+        await page.mouse.up();
+        await page.keyboard.up('Space');
+        await page.keyboard.up('ArrowRight');
+
+        await page.locator('#restartButton').click();
+        await page.clock.runFor(64);
+        assert.deepEqual(await heldControls(page), noControlsHeld);
+        const begin = await playerPosition(page);
+        await page.clock.runFor(64);
+        assert.deepEqual(await playerPosition(page), begin, 'Player stays still in the new run');
+    }, { hasTouch: true });
+});
+
 test('Modified Space on the focused Jump button is ignored but a modified Toss click still tosses', async () => {
     await withControlPage(async page => {
         const start = await centerOf(page, '#startButton');
