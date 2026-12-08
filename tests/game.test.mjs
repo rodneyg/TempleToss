@@ -1410,6 +1410,35 @@ for (const [control, action] of [['#jumpButton', 'jump'], ['#leftButton', 'left'
     });
 }
 
+for (const [control, action] of [['#jumpButton', 'jump'], ['#leftButton', 'left'], ['#rightButton', 'right']]) {
+    test(`${action} hold stays down until the last of two touches lifts, and a cancel clears both`, async () => {
+        await withControlPage(async (page, context) => {
+            const cdp = await context.newCDPSession(page);
+            await tap(page, '#startButton');
+            const center = await centerOf(page, control);
+            const first = { x: center.x - 4, y: center.y, id: 1 };
+            const second = { x: center.x + 4, y: center.y, id: 2 };
+            const touch = (type, touchPoints) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints });
+
+            // Two fingers on one button, then lift only the first.
+            await touch('touchStart', [first]);
+            await touch('touchStart', [first, second]);
+            assert.equal((await heldControls(page))[action].length, 2);
+            await touch('touchEnd', [second]);
+            assert.equal((await heldControls(page))[action].length, 1, 'One lifted finger keeps the hold');
+            await touch('touchEnd', []);
+            assert.deepEqual(await heldControls(page), noControlsHeld);
+
+            // Two fingers again, then the browser cancels the whole gesture.
+            await touch('touchStart', [first]);
+            await touch('touchStart', [first, second]);
+            assert.equal((await heldControls(page))[action].length, 2);
+            await touch('touchCancel', []);
+            assert.deepEqual(await heldControls(page), noControlsHeld);
+        }, { hasTouch: true });
+    });
+}
+
 test('Hold controls ignore secondary and middle mouse buttons', async () => {
     await withControlPage(async page => {
         const start = await centerOf(page, '#startButton');

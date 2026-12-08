@@ -166,6 +166,7 @@ Pull requests follow the PR standard (rules/PR_STANDARD_RULE.md in agent-queue).
 ## What's new
 
 <!-- WHATS-NEW:START -->
+- 2026-12-07 test(controls): cover multi-touch release and cancel on hold buttons
 - 2026-12-05 feat(analytics): count home screen installs and document how to read usage
 - 2026-12-04 fix(pr-standard): close checker bypasses and add regression tests
 - 2026-12-04 ci(pr-standard): adopt the shared PR standard and README blocks
