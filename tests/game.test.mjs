@@ -1355,6 +1355,30 @@ test('Keyboard release clears only the released key and ignores modified input',
     });
 });
 
+test('Releasing a held key clears it even when a modifier is down at release', async () => {
+    await withControlPage(async page => {
+        const { x, y } = await centerOf(page, '#startButton');
+        await page.mouse.click(x, y);
+        for (const modifier of ['Control', 'Alt', 'Meta']) {
+            await page.keyboard.down('ArrowLeft');
+            await page.keyboard.down('d');
+            assert.deepEqual(await heldControls(page), { jump: [], left: ['ArrowLeft'], right: ['KeyD'] });
+            await page.keyboard.down(modifier);
+            await page.keyboard.up('ArrowLeft');
+            await page.keyboard.up('d');
+            assert.deepEqual(await heldControls(page), noControlsHeld, `${modifier} held at release`);
+            await page.keyboard.up(modifier);
+        }
+
+        // Shift changes event.key to a capital letter, so the key must still release.
+        await page.keyboard.down('a');
+        await page.keyboard.down('Shift');
+        await page.keyboard.up('a');
+        assert.deepEqual(await heldControls(page), noControlsHeld, 'Shift held at release');
+        await page.keyboard.up('Shift');
+    });
+});
+
 test('Gameplay keys are ignored before the run and after game over', async () => {
     await withControlPage(async page => {
         for (const screen of ['#startButton', '#gameOver']) {
